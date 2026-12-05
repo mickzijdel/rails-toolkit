@@ -6,10 +6,10 @@ hook via `bash ...`, fed JSON on stdin) and assert on its real output. Run with
 
 The plugin ships two scripts:
 
-- bin/rails-detect-hook, a SessionStart hook that emits Rails-toolkit guidance as
+- hooks/scripts/rails-detect-hook, a SessionStart hook that emits Rails-toolkit guidance as
   additionalContext when the cwd it is given is a Rails app (a Gemfile mentioning
   the rails gem), and stays silent otherwise.
-- bin/rubocop-autocorrect-hook, a PostToolUse hook that safe-autocorrects an edited
+- hooks/scripts/rubocop-autocorrect-hook, a PostToolUse hook that safe-autocorrects an edited
   Ruby file and reports remaining offenses as additionalContext, but only when the
   edited file is Ruby AND the project opted into RuboCop (a .rubocop.yml). It
   no-ops silently in every other case. The tests below exercise those guard paths,
@@ -24,8 +24,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-HOOK = ROOT / "bin" / "rails-detect-hook"
-RUBOCOP_HOOK = ROOT / "bin" / "rubocop-autocorrect-hook"
+HOOK = ROOT / "hooks" / "scripts" / "rails-detect-hook"
+RUBOCOP_HOOK = ROOT / "hooks" / "scripts" / "rubocop-autocorrect-hook"
 
 
 def _run(cwd_dir, stdin=None):
@@ -179,3 +179,9 @@ def test_rubocop_hook_autocorrects_and_reports(tmp_path):
     assert "Naming/MethodName" in ctx
     # Corrected offenses must not be nagged about.
     assert "[Corrected]" not in ctx
+
+
+def test_plugin_ships_no_bin_folder():
+    """claude.ai refuses a plugin with files in its root bin/ folder, and
+    `claude plugin validate --strict` fails on one (Claude Code 2.1.336+)."""
+    assert not (ROOT / "bin").exists(), "move scripts out of bin/ (see CLAUDE.md)"

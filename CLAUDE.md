@@ -14,5 +14,6 @@ This repo follows the dev-hooks dev-env standard (shell/Claude Code plugin stack
 - Provision tools: `mise trust && mise install` (hk, pkl, shellcheck, shfmt, ruff, uv, python, node, gitleaks).
 - Install the git hook: `hk install`.
 - Lint + audits (shellcheck/shfmt/ruff, vulture dead-code, jscpd duplication, gitleaks, large-file guard): `hk run check`.
-- Tests: `uv run pytest` — every bundled script in `bin/` must have a test that runs it as a subprocess and asserts on real output (see `tests/test_scripts.py`).
+- Tests: `uv run pytest` — every bundled hook script in `hooks/scripts/` must have a test that runs it as a subprocess and asserts on real output (see `tests/test_scripts.py`).
+- Keep scripts out of a root `bin/` folder: claude.ai refuses a plugin with files there, and `claude plugin validate --strict` fails on it (Claude Code 2.1.336+). Hook scripts live in `hooks/scripts/`, run by path from `hooks/hooks.json`.
 - Any new Python script must be self-contained (PEP 723 inline deps, `#!/usr/bin/env -S uv run --script`).

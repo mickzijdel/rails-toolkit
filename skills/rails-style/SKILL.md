@@ -228,7 +228,7 @@ If the project uses [Herb](https://herb-tools.dev) (ERB language server / linter
 
 Everything above this point is *taste* — and a skill or `CLAUDE.md` only **asks** the agent to follow it. A [Claude Code hook](https://docs.anthropic.com/en/docs/claude-code/hooks) **guarantees** the check runs. Deterministic beats hopeful: don't rely on the model remembering the style guide, run RuboCop and make a clean result a condition of finishing. (Technique adapted from thoughtbot's [*Enforcing Your Ruby Style Guide on AI-Generated Code*](https://thoughtbot.com/blog/enforcing-your-ruby-style-guide-on-ai-generated-code).)
 
-> **rails-toolkit ships a gentle version of this for free.** When the plugin is installed, a `PostToolUse` hook (`bin/rubocop-autocorrect-hook`) runs after each `.rb`/`.rake` edit, safe-autocorrects that one file, and reports any remaining offenses back as context — but only in a project that opted into RuboCop (a `.rubocop.yml`) with a resolvable runner; it no-ops everywhere else. It never blocks. The `Stop` hook below is the stronger, *blocking* variant you add per-project when you want the agent's completion gated on a clean lint.
+> **rails-toolkit ships a gentle version of this for free.** When the plugin is installed, a `PostToolUse` hook (`hooks/scripts/rubocop-autocorrect-hook`) runs after each `.rb`/`.rake` edit, safe-autocorrects that one file, and reports any remaining offenses back as context — but only in a project that opted into RuboCop (a `.rubocop.yml`) with a resolvable runner; it no-ops everywhere else. It never blocks. The `Stop` hook below is the stronger, *blocking* variant you add per-project when you want the agent's completion gated on a clean lint.
 
 ### The hook
 

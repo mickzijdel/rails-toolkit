@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/bin/rails-detect-hook\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/rails-detect-hook\""
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/bin/rubocop-autocorrect-hook\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/rubocop-autocorrect-hook\""
           }
         ]
       }
