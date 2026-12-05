@@ -3,7 +3,7 @@
 # (shebang: #!/usr/bin/env -S uv run --script). This file exists purely so contributors
 # get a reproducible test/lint environment; it declares no runtime dependencies and is
 # never built or installed (package = false). rails-toolkit currently ships one bash
-# script (bin/rails-detect-hook); the test suite exercises it as a subprocess.
+# script (hooks/scripts/rails-detect-hook); the test suite exercises it as a subprocess.
 [project]
 name = "rails-toolkit"
 version = "0.0.0"

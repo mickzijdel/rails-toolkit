@@ -61,5 +61,5 @@ def test_shebang_scripts_are_executable_in_git_index():
     )
     # Sanity-check the detection: known shipped scripts must be among the
     # executables, otherwise the shebang scan is silently matching nothing.
-    assert modes.get("bin/rails-detect-hook") == "100755"
+    assert modes.get("hooks/scripts/rails-detect-hook") == "100755"
     assert modes.get("scripts/run-jscpd.sh") == "100755"

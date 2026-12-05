@@ -26,8 +26,8 @@ Many code examples are extracted from 37signals' Fizzy codebase and STYLE.md; th
 illustrate the patterns and are not files in this repository or yours.
 
 ### Hooks
-- **SessionStart** (`bin/rails-detect-hook`): when a session opens in a Rails project (a `Gemfile` that requires the `rails` gem), injects a reminder to consult `rails-toolkit:rails-core` and the other `rails-toolkit:rails-*` skills.
-- **PostToolUse** (`bin/rubocop-autocorrect-hook`): after Claude edits a Ruby file, runs RuboCop safe-autocorrect on it and reports any remaining offenses back as context. Self-guarding — only acts on `.rb`/`.rake`/`.gemspec` files in a project that opted into RuboCop (a `.rubocop.yml`) with a resolvable runner; no-ops silently everywhere else, and never blocks. See `rails-toolkit:rails-style` §10 for the stronger project-local `Stop`-hook variant.
+- **SessionStart** (`hooks/scripts/rails-detect-hook`): when a session opens in a Rails project (a `Gemfile` that requires the `rails` gem), injects a reminder to consult `rails-toolkit:rails-core` and the other `rails-toolkit:rails-*` skills.
+- **PostToolUse** (`hooks/scripts/rubocop-autocorrect-hook`): after Claude edits a Ruby file, runs RuboCop safe-autocorrect on it and reports any remaining offenses back as context. Self-guarding — only acts on `.rb`/`.rake`/`.gemspec` files in a project that opted into RuboCop (a `.rubocop.yml`) with a resolvable runner; no-ops silently everywhere else, and never blocks. See `rails-toolkit:rails-style` §10 for the stronger project-local `Stop`-hook variant.
 
 ### Vendored skills (git submodules)
 - **`vendor/rails-upgrade-skill`** ([ombulabs](https://github.com/ombulabs/claude-code_rails-upgrade-skill)) — read by the `rails-upgrade` wrapper skill, after its guard rules; not registered directly. Its `upgrade-cleanup` companion isn't loaded either, nor does the plugin ship the `dual-boot` and `rails-load-defaults` skills rails-upgrade delegates to (`rails-core` says to do those steps inline).
@@ -72,7 +72,7 @@ Tooling is pinned with [mise](https://mise.jdx.dev) and pre-commit checks run vi
 mise trust && mise install   # provision hk, shellcheck, shfmt, uv, python, node, gitleaks (per mise.lock)
 hk install                   # install the git pre-commit hook
 hk run check                 # lint + audits + gitleaks + large-file guard
-uv run pytest                # exercise the bin/ hook scripts as subprocesses
+uv run pytest                # exercise the hooks/scripts/ hook scripts as subprocesses
 ```
 
 The same checks run in CI (`.github/workflows/ci.yml`). Bump the plugin version in
